@@ -1,0 +1,8 @@
+/target
+.env
+*.log
+/data/*.json
+/data/historical/
+.DS_Store
+*.swp
+*~

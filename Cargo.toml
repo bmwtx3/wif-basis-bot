@@ -1,0 +1,113 @@
+[package]
+name = "wif-basis-bot"
+version = "0.1.0"
+edition = "2021"
+authors = ["bmwtx3"]
+description = "Ultra-low-latency agentic WIF basis trading bot for meme coin perpetuals"
+license = "MIT"
+repository = "https://github.com/bmwtx3/wif-basis-bot"
+readme = "README.md"
+keywords = ["solana", "trading", "defi", "basis", "perpetuals", "wif", "meme"]
+categories = ["finance", "cryptography::cryptocurrencies"]
+
+[lib]
+name = "wif_basis_bot"
+path = "src/lib.rs"
+
+[[bin]]
+name = "wif-basis-bot"
+path = "src/main.rs"
+
+[dependencies]
+# Async Runtime
+tokio = { version = "1.37", features = ["full", "tracing", "parking_lot"] }
+futures = { version = "0.3", features = ["std"] }
+futures-util = "0.3"
+async-trait = "0.1"
+
+# Solana
+solana-sdk = "1.18"
+solana-client = "1.18"
+solana-rpc-client = "1.18"
+solana-rpc-client-api = "1.18"
+solana-account-decoder = "1.18"
+
+# WebSocket + Networking
+tokio-tungstenite = { version = "0.21", features = ["native-tls"] }
+reqwest = { version = "0.11", features = ["json", "rustls-tls"], default-features = false }
+url = "2"
+
+# Concurrency
+crossbeam = "0.8"
+crossbeam-channel = "0.5"
+dashmap = "5"
+arc-swap = "1"
+parking_lot = "0.12"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+borsh = "1"
+bincode = "1"
+
+# Logging & Telemetry
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json", "fmt"] }
+tracing-appender = "0.2"
+metrics = "0.22"
+metrics-exporter-prometheus = "0.14"
+
+# Error Handling
+anyhow = "1"
+thiserror = "1"
+
+# Utils
+chrono = { version = "0.4", features = ["serde"] }
+rand = "0.8"
+chrono-tz = "0.9"
+rust_decimal = { version = "1", features = ["serde"] }
+rust_decimal_macros = "1"
+uuid = { version = "1", features = ["v4", "serde"] }
+base64 = "0.22"
+hex = "0.4"
+bs58 = "0.5"
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+
+[dev-dependencies]
+tokio-test = "0.4"
+mockall = "0.12"
+criterion = { version = "0.5", features = ["html_reports"] }
+proptest = "1.4"
+fake = "2.9"
+
+[features]
+default = []
+paper-only = []  # Disable real execution
+devnet = []      # Use devnet endpoints
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.dev]
+opt-level = 0
+debug = true
+
+[profile.bench]
+opt-level = 3
+debug = false
+lto = "thin"
+
+[[bench]]
+name = "latency"
+harness = false
+
+[[bench]]
+name = "performance"
+harness = false

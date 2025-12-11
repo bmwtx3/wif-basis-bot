@@ -1,0 +1,108 @@
+# WIF Basis Trading Bot Configuration
+# =====================================
+# Optimized for meme coin volatility with conservative risk management
+
+# Network Configuration
+rpc:
+  primary_url: "https://api.mainnet-beta.solana.com"
+  fallback_urls:
+    - "https://solana-api.projectserum.com"
+    - "https://rpc.ankr.com/solana"
+  ws_url: "wss://api.mainnet-beta.solana.com"
+  connection_timeout_ms: 5000
+  request_timeout_ms: 10000
+  max_retries: 3
+  requests_per_second: 50
+
+# Wallet Configuration
+wallet:
+  keypair_path: "./wallet.json"
+
+# Trading Parameters - Adjusted for WIF meme coin volatility
+trading:
+  min_basis_spread_pct: 0.05
+  min_funding_apr_pct: 40.0
+  max_leverage: 1.5
+  max_position_size_sol: 5000.0
+  max_total_exposure_usd: 5000.0
+  slippage_tolerance_pct: 1.0
+  basis_close_threshold_pct: 0.01
+  min_hold_time_hours: 1
+  max_hold_time_hours: 12
+
+# Risk Management - More conservative for meme coins
+risk:
+  max_drawdown_pct: 8.0
+  stop_loss_pct: 3.0
+  hedge_drift_threshold_pct: 3.0
+  max_funding_reversal_loss: 300.0
+  max_open_positions: 3
+  min_trade_interval_secs: 120
+
+# Rebalancing Configuration
+rebalance:
+  check_interval_secs: 60
+  min_rebalance_size_sol: 500.0
+  max_rebalances_per_hour: 6
+
+# Execution Configuration
+execution:
+  use_jito: true
+  jito_tip_lamports: 10000
+  jito_block_engine_url: "https://mainnet.block-engine.jito.wtf"
+  max_retries: 3
+  retry_delay_ms: 100
+  simulate_before_submit: true
+  priority_fee:
+    strategy: "dynamic"
+    fixed_fee: 1000
+    max_fee: 100000
+
+# Telemetry & Logging
+telemetry:
+  log_level: "info"
+  json_logs: false
+  log_file: null
+  metrics_port: 9091
+  enable_metrics: true
+  enable_alerts: true
+  alert_webhook: null
+  telegram:
+    enabled: false
+    bot_token: null
+    chat_id: null
+
+# Protocol Addresses (Mainnet) - WIF specific
+protocols:
+  drift:
+    program_id: "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH"
+    market_index: 23
+  pyth:
+    sol_usd_feed: "4ca4beeca86f0d164160323817a4e42b10010a724c2217c6ee41b54cd4cc61fc"
+  jupiter:
+    api_url: "https://quote-api.jup.ag/v6"
+    sol_mint: "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm"
+    usdc_mint: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+
+# =====================================
+# AGENTIC FEATURES (Self-Learning)
+# =====================================
+agentic:
+  enable_adaptive_sizing: true
+  enable_reversal_detection: true
+  enable_performance_tracking: true
+  performance_db_path: "data/performance.json"
+  min_trades_for_adaptation: 10
+  max_kelly_fraction: 0.25
+  use_half_kelly: true
+  min_position_multiplier: 0.15
+  reversal_alert_cooldown_secs: 180
+  force_close_on_critical_reversal: true
+  auto_export_trades: false
+  csv_export_path: "data/trades.csv"
+
+# Paper Trading Mode
+paper_trading: true
+
+# Devnet Mode
+devnet: false
